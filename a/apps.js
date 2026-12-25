@@ -24,10 +24,17 @@ var HOOK=[
 ];
 var TABMAP=[[0,2,3],[0,1,2],[0,1,2]];
 
-function scene(ai,si){var a=A[ai],C=a.querySelectorAll('.ap-c'),T=a.querySelectorAll('.ap-tab>span');clearLater();C.forEach(function(c,i){c.classList.toggle('on',i===si);c.classList.toggle('out',i<si)});T.forEach(function(t,i){t.classList.toggle('on',i===TABMAP[ai][si])});if(!RM)HOOK[ai][si](C[si])}
-function startTick(){stopTick();tick=setInterval(function(){if(!vis||cur<0)return;sc=(sc+1)%3;scene(cur,sc)},3600)}
+function cap(ai,i){var t=TX[ai];if(!t)return;t.querySelectorAll('.ap-cap p').forEach(function(p,k){p.classList.toggle('on',k===i)});t.querySelectorAll('.ap-dots .apd').forEach(function(d,k){d.classList.toggle('on',k===i)})}
+var slT=[];function slStop(){slT.forEach(clearTimeout);slT=[]}
+function slides(ai){slStop();var a=A[ai],S=a.querySelectorAll('.ap-sl'),tp=a.querySelector('.ap-tap'),i=0;
+ function show(k){S.forEach(function(s,n){s.classList.toggle('on',n===k);s.classList.toggle('out',n<k)});cap(ai,k);tp.classList.remove('go');var s=S[k];
+  if(s.dataset.tx&&!RM){slT.push(setTimeout(function(){tp.style.left=s.dataset.tx+'%';tp.style.top=s.dataset.ty+'%';restart(tp,'go')},1700))}
+  slT.push(setTimeout(function(){if(vis&&cur===ai)show((k+1)%S.length)},S[k].dataset.tx?2900:3300))}
+ show(0)}
+function scene(ai,si){if(A[ai].classList.contains('ap-real'))return;cap(ai,si);var a=A[ai],C=a.querySelectorAll('.ap-c'),T=a.querySelectorAll('.ap-tab>span');clearLater();C.forEach(function(c,i){c.classList.toggle('on',i===si);c.classList.toggle('out',i<si)});T.forEach(function(t,i){t.classList.toggle('on',i===TABMAP[ai][si])});if(!RM)HOOK[ai][si](C[si])}
+function startTick(){stopTick();if(cur>=0&&A[cur].classList.contains('ap-real'))return;tick=setInterval(function(){if(!vis||cur<0)return;sc=(sc+1)%3;scene(cur,sc)},3600)}
 function stopTick(){if(tick)clearInterval(tick);tick=null}
-function setStage(s){cur=s;sc=0;A.forEach(function(a,i){a.classList.toggle('on',i===s)});TX.forEach(function(t,i){t.classList.toggle('on',i===s)});ST.forEach(function(b,i){b.classList.toggle('on',i<=s)});gl.style.setProperty('--gc',GL[s]);scene(s,0);startTick();if(s===1)party()}
+function setStage(s){cur=s;sc=0;A.forEach(function(a,i){a.classList.toggle('on',i===s)});TX.forEach(function(t,i){t.classList.toggle('on',i===s)});ST.forEach(function(b,i){b.classList.toggle('on',i<=s)});gl.style.setProperty('--gc',GL[s]);slStop();if(A[s].classList.contains('ap-real'))slides(s);else scene(s,0);startTick();if(s===1)party()}
 
 /* havai fişek + PROFIT */
 var P=[],fwEnd=0,fwOn=0;
@@ -41,13 +48,13 @@ function party(){restart(pf,'go');if(RM)return;fsz();var W=pin.offsetWidth,H=pin
 /* telefonun yolu: sağ -> sol -> sağ, her geçişte bir basamak iner gibi zıplar */
 function frame(){raf=0;var r=run.getBoundingClientRect(),H=innerHeight,W=innerWidth,mob=W<=820,p=clamp(-r.top/Math.max(1,r.height-H));
  var t=ss(.24,.40,p)+ss(.58,.74,p),f=t%1,k=1,X,by=0;
- if(mob){k=Math.min(1,(H*.5)/600);X=Math.min(70,W*.17);by=(70+600*k/2)-H/2}else{k=Math.min(1,(H*.84)/600);X=Math.min(250,(Math.min(W,1000)-44)/4)}
+ if(mob){k=Math.min(1,(H*.5)/620);X=Math.min(70,W*.17);by=(70+620*k/2)-H/2}else{k=Math.min(1,(H*.84)/620);X=Math.min(250,(Math.min(W,1000)-44)/4)}
  var x=Math.cos(Math.PI*t)*X,dir=t<1?-1:1,hop=Math.sin(Math.PI*f),y=by+(RM?0:hop*(mob?26:46)),rot=RM?0:hop*7*dir;
  ph.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rot.toFixed(2)+'deg) scale('+k.toFixed(3)+')';
  gl.style.transform='translateX('+(x*.9).toFixed(0)+'px)';
  var s=t<.5?0:t<1.5?1:2;if(s!==cur)setStage(s)}
 function req(){if(!raf)raf=requestAnimationFrame(frame)}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){req();if(fwOn)fsz()});
-new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){req();startTick()}else{stopTick();clearLater()}}).observe(run);
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){req();startTick();if(cur>=0&&A[cur].classList.contains('ap-real')&&!slT.length)slides(cur)}else{stopTick();clearLater();slStop()}}).observe(run);
 frame();
 })();
