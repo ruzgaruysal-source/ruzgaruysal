@@ -1,7 +1,7 @@
 /* Uygulamalar vitrini: tek telefon, kaydırdıkça sağ-sol-sağ merdiven gibi iner, uygulama değiştirir */
 (function(){
 var S=document.getElementById('apps');if(!S)return;
-var run=S.querySelector('.ap-run'),pin=S.querySelector('.ap-pin'),ph=S.querySelector('.ap-ph'),A=[].slice.call(S.querySelectorAll('.ap-a')),TX=S.querySelectorAll('.ap-tx'),ST=S.querySelectorAll('.ap-st b'),gl=S.querySelector('.ap-glow'),pf=S.querySelector('.ap-pf'),pv=S.querySelector('.ap-vs'),pk=S.querySelector('.ap-hl'),cv=S.querySelector('.ap-fw'),cx=cv.getContext('2d');
+var run=S.querySelector('.ap-run'),pin=S.querySelector('.ap-pin'),ph=S.querySelector('.ap-ph'),A=[].slice.call(S.querySelectorAll('.ap-a')),TX=S.querySelectorAll('.ap-tx'),ST=S.querySelectorAll('.ap-st b'),gl=S.querySelector('.ap-glow'),pf=S.querySelector('.ap-pf'),pv=S.querySelector('.ap-vs'),pk=S.querySelector('.ap-hl'),cv=S.querySelector('.ap-fw'),cx=cv.getContext('2d'),IO=S.querySelector('.ap-in-o'),IL=S.querySelector('.ap-in-l'),IG=S.querySelector('.ap-in-g'),IN=S.querySelector('.ap-in-n b'),ID=S.querySelector('.ap-in-d'),IT=S.querySelector('.ap-in-t'),IC=S.querySelector('.ap-in-c'),ILL=IL?IL.getTotalLength():1,inI=false;
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,GL=['#C2410C','#16a34a','#2F4FC9'];
 var cur=-1,vis=false,tick=null,TO=[],sc=0,raf=0;
 function clamp(v){return v<0?0:v>1?1:v}
@@ -35,7 +35,7 @@ function scene(ai,si){if(A[ai].classList.contains('ap-real'))return;cap(ai,si);v
 function startTick(){stopTick();if(cur>=0&&A[cur].classList.contains('ap-real'))return;tick=setInterval(function(){if(!vis||cur<0)return;sc=(sc+1)%3;scene(cur,sc)},3600)}
 function stopTick(){if(tick)clearInterval(tick);tick=null}
 function setStage(s){cur=s;sc=0;A.forEach(function(a,i){a.classList.toggle('on',i===s)});TX.forEach(function(t,i){t.classList.toggle('on',i===s)});ST.forEach(function(b,i){b.classList.toggle('on',i<=s)});gl.style.setProperty('--gc',GL[s]);slStop();if(A[s].classList.contains('ap-real'))slides(s);else scene(s,0);startTick();fx(s)}
-var fxd=-1;function fx(s){[pf,pv,pk].forEach(function(e){e&&e.classList.remove('go')});fwEnd=0;P.length=0;if(!vis){fxd=-1;return}if(fxd===s)return;fxd=s;if(s===0)rematch();else if(s===1)party();else hola()}
+var fxd=-1;function fx(s){if(inI&&s===0)return;[pf,pv,pk].forEach(function(e){e&&e.classList.remove('go')});fwEnd=0;P.length=0;if(!vis){fxd=-1;return}if(fxd===s)return;fxd=s;if(s===0)rematch();else if(s===1)party();else hola()}
 
 /* havai fişek + PROFIT */
 var P=[],fwEnd=0,fwOn=0;
@@ -60,10 +60,15 @@ function party(){restart(pf,'go');if(RM)return;MODE=1;fsz();var W=pin.offsetWidt
 
 /* telefonun yolu: sağ -> sol -> sağ, her geçişte bir basamak iner gibi zıplar */
 function frame(){raf=0;var r=run.getBoundingClientRect(),H=innerHeight,W=innerWidth,mob=W<=820,p=clamp(-r.top/Math.max(1,r.height-H));
+ var P0=clamp(p/.17),ip=RM?1:ss(0,.62,P0),ex=RM?1:ss(.66,1,P0);p=clamp((p-.17)/.83);
+ if(IO){IG.style.opacity=.9;IC.setAttribute('width',(4+400*ip).toFixed(1));IN.textContent='+'+(25*ip).toFixed(1)+'%';
+  var pt=(function(){var lo=0,hi=ILL,X=400*ip;for(var n=0;n<18;n++){var md=(lo+hi)/2;if(IL.getPointAtLength(md).x<X)lo=md;else hi=md}return IL.getPointAtLength(lo)})(),sv=IL.ownerSVGElement.getBoundingClientRect(),pr=pin.getBoundingClientRect();ID.style.transform='translate('+(sv.left-pr.left+(pt.x+4)/408*sv.width).toFixed(1)+'px,'+(sv.top-pr.top+pt.y/160*sv.height).toFixed(1)+'px)';ID.style.opacity=ip>.01?1:0;
+  IT.style.opacity=ss(.5,.62,P0)*(1-ex);IO.style.opacity=(1-ex).toFixed(3);IO.style.transform='scale('+(1-.55*ex).toFixed(3)+')';IO.style.visibility=ex>=1?'hidden':'visible'}
+ var was=inI;inI=ex<1;S.classList.toggle('ap-in',inI);if(was&&!inI&&cur>=0)fx(cur);
  var t=ss(.24,.40,p)+ss(.58,.74,p),f=t%1,k=1,X,by=0;
  if(mob){k=Math.min(1,(H*.5)/620);X=Math.min(70,W*.17);by=(70+620*k/2)-H/2}else{k=Math.min(1,(H*.84)/620);X=Math.min(250,(Math.min(W,1000)-44)/4)}
  var x=Math.cos(Math.PI*t)*X,dir=t<1?-1:1,hop=Math.sin(Math.PI*f),y=by+(RM?0:hop*(mob?26:46)),rot=RM?0:hop*7*dir;
- ph.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rot.toFixed(2)+'deg) scale('+k.toFixed(3)+')';
+ var ke=k*(.2+.8*ex);ph.style.opacity=ex.toFixed(3);ph.style.transform='translate('+x.toFixed(1)+'px,'+(y+(1-ex)*120).toFixed(1)+'px) rotate('+(rot+(1-ex)*-18).toFixed(2)+'deg) scale('+ke.toFixed(3)+')';
  gl.style.transform='translateX('+(x*.9).toFixed(0)+'px)';
  var s=t<.5?0:t<1.5?1:2;if(s!==cur)setStage(s)}
 function req(){if(!raf)raf=requestAnimationFrame(frame)}
