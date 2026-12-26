@@ -243,3 +243,7 @@
 #apps.ap-in .ap-tx,#apps.ap-in .ap-st{opacity:0!important;transition:opacity .3s}
 @media(max-width:820px){.ap-in-o svg{top:34%;height:36%;left:4%;width:92%}.ap-in-n{top:14%}}
 @media(prefers-reduced-motion:reduce){.ap-in-o{display:none}}
+
+.ap-b .ap-sl.on img{animation:apbu .95s cubic-bezier(.2,.8,.2,1) both}
+@keyframes apbu{0%{clip-path:inset(100% 0 0 0);transform:translateY(40px)}100%{clip-path:inset(0 0 0 0);transform:none}}
+@media(prefers-reduced-motion:reduce){.ap-b .ap-sl.on img{animation:none}}
