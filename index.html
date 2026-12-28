@@ -635,7 +635,7 @@ var t=T[n],tw=t.parentNode;tw.scrollLeft=t.offsetLeft-tw.clientWidth/2+t.offsetW
 function loop(){clearTimeout(tm);go((k+1)%S.length);tm=setTimeout(loop,D)}
 T.forEach(function(t,i){t.style.cursor='pointer';t.onclick=function(){clearTimeout(tm);k=i-1;loop()}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){go(0);return}
-new IntersectionObserver(function(e){if(e[0].isIntersecting&&!run){run=true;k=-1;loop()}else if(!e[0].isIntersecting&&run){run=false;clearTimeout(tm)}},{threshold:.35}).observe(r)})()</script><script src="/a/extra.js?v=3" defer></script><script src="/a/apps.js?v=19" defer></script>
+new IntersectionObserver(function(e){if(e[0].isIntersecting&&!run){run=true;k=-1;loop()}else if(!e[0].isIntersecting&&run){run=false;clearTimeout(tm)}},{threshold:.35}).observe(r)})()</script><script src="/a/extra.js?v=3" defer></script><script src="/a/apps.js?v=20" defer></script>
 <style>
 .lnw{position:relative;margin:34px auto 30px;max-width:520px;display:flex;flex-direction:column;align-items:center;perspective:1200px}
 .ln-pk{position:absolute;left:50%;bottom:44px;width:min(440px,88vw);height:70px;transform:translateX(-50%);border-radius:0 0 18px 18px;background:#0f1d42;border:2px solid #bcd6ff;border-top:none;z-index:3;transition:opacity .7s .6s,transform .7s .6s}

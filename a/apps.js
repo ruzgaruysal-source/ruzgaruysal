@@ -138,3 +138,8 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',function
 new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){landed=-1;req();startTick();if(cur>=0&&A[cur].classList.contains('ap-real')&&!slT.length)slides(cur)}else{stopTick();clearLater();slStop();fxStop()}}).observe(run);
 frame();
 })();
+
+/* mıknatıs düğme: imlece ya da parmağa doğru esner, bırakınca yaylanıp yerine döner */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var y=null;function birak(){if(y){y.style.transition='translate .4s cubic-bezier(.2,1.7,.4,1)';y.style.translate='';y=null}}
+function cek(e){var b=e.target.closest&&e.target.closest('.cta,.ghost,.ln-go,.bpass');if(b!==y){birak();y=b}if(!y)return;var r=y.getBoundingClientRect(),k=function(a,w){return Math.max(-1,Math.min(1,a/w*2))};y.style.transition='translate .09s linear';y.style.translate=k(e.clientX-r.left-r.width/2,r.width)*10+'px '+k(e.clientY-r.top-r.height/2,r.height)*7+'px'}
+addEventListener('pointermove',cek,{passive:true});addEventListener('pointerdown',cek,{passive:true});addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')birak()});addEventListener('pointercancel',birak);document.addEventListener('pointerleave',birak)})();
